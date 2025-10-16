@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>설명 — Node & MySQL, 그리고 프론트엔드가 알아야 하는 이유</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container row between">
+      <div class="brand"><div class="logo"></div><strong>Node + MySQL Board</strong></div>
+      <nav class="tabs">
+        <a href="./" class="tab">홈</a>
+        <a href="./about.html" class="tab is-active">설명</a>
+        <a href="https://expressjs.com/" target="_blank" class="tab">Express</a>
+        <a href="https://dev.mysql.com/doc/" target="_blank" class="tab">MySQL Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>이 프로젝트 개요</h1>
+      <p class="small">
+        이 레포는 <b>Node(Express) + MySQL</b>로 만든 간단 게시판입니다. <code>/api/posts</code> REST API와
+        <code>public/index.html</code>의 바닐라 JS가 함께 동작합니다. <br>
+  
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Node.js란?</h2>
+      <ul>
+        <li><b>무엇</b>: 브라우저 밖에서 <b>JavaScript</b>를 실행하는 런타임(V8 + 이벤트 루프 + 비동기 I/O).</li>
+        <li><b>왜</b>: 적은 자원으로 많은 동시 연결(논블로킹 I/O)을 처리하고, <b>한 언어(JS)</b>로 프론트·백엔드를 통일하고자.</li>
+        <li><b>어디서</b>: REST/GraphQL API, 실시간(채팅/알림), SSR(Next.js), CLI/빌드툴(Vite, Webpack), 서버리스 등.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>MySQL이란?</h2>
+      <ul>
+        <li><b>무엇</b>: 관계형 데이터베이스(RDBMS). 테이블·행·열 구조, <b>SQL</b>로 데이터 질의/수정.</li>
+        <li><b>특징</b>: 트랜잭션/무결성(ACID), 인덱스/조인, 운영 도구 풍부. <code>InnoDB</code> 기본.</li>
+        <li><b>어디서</b>: 회원/게시글/주문 등 대부분의 웹 서비스 핵심 데이터 저장.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>왜 프론트엔드가 알아야 할까?</h2>
+      <ul>
+        <li><b>엔드투엔드 이해</b>: API 계약/에러 규격/응답 구조를 알아야 상태관리·캐싱·로딩 UX를 제대로 설계.</li>
+        <li><b>성능/UX</b>: 페이징·정렬·필터의 서버 구현을 알면 요청 최소화·사전 로딩·스트리밍 등 전략이 현실적.</li>
+        <li><b>디버깅·협업</b>: 네트워크–서버–DB 어느 구간 병목인지 근거 있게 소통.</li>
+        <li><b>도구의 기반</b>: 빌드/테스트/SSR 대부분이 Node 위에서 동작.</li>
+      </ul>
+      <p class="small">한 줄 요약: <b>Node는 데이터를 움직이는 두뇌</b>, <b>MySQL은 데이터를 지키는 금고</b>, 프론트는 그 데이터를 <b>경험으로 전달</b>합니다.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer container">
+    <div class="row between">
+      <span class="small">© 2025 Node + MySQL Board</span>
+      <a class="small" href="./">게시판으로</a>
+    </div>
+  </footer>
+</body>
+</html>

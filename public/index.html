@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>Node + MySQL 게시판</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Express + MySQL로 만든 게시판 (CRUD + 검색 + 페이지네이션)">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container row between">
+      <div class="brand"><div class="logo"></div><strong>Node + MySQL Board</strong></div>
+      <nav class="tabs">
+        <a href="./" class="tab is-active">홈</a>
+        <a href="./about.html" class="tab">설명</a>
+        <a href="https://expressjs.com/" target="_blank" class="tab">Express</a>
+        <a href="https://dev.mysql.com/doc/" target="_blank" class="tab">MySQL Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>게시판</h1>
+      <div class="row between">
+        <form id="searchForm" class="row">
+          <input type="search" id="q" placeholder="검색(제목/내용)">
+          <select id="size">
+            <option value="5">5개</option>
+            <option value="10" selected>10개</option>
+            <option value="20">20개</option>
+          </select>
+          <button class="btn" type="submit">검색</button>
+          <button class="btn small" id="btnReset" type="button">초기화</button>
+        </form>
+        <button class="btn" id="btnNew">새 글</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="list" class="grid"></div>
+      <div id="empty" class="small" style="display:none">검색 결과가 없습니다.</div>
+      <div id="pager" class="pager" style="margin-top:12px"></div>
+    </section>
+
+    <section class="card" id="editor" style="display:none">
+      <h2 id="editorTitle">새 글 작성</h2>
+      <form id="editForm" class="row" style="flex-direction:column; align-items:stretch">
+        <input id="e_title" placeholder="제목" required>
+        <input id="e_author" placeholder="작성자(옵션)" />
+        <textarea id="e_content" placeholder="내용 (간단한 HTML 허용: b,i,ul,ol,li,code,pre,blockquote,br)" rows="8" required></textarea>
+        <div class="row" style="justify-content:flex-end">
+          <button class="btn small" type="button" id="btnCancel">취소</button>
+          <button class="btn" type="submit" id="btnSave">저장</button>
+        </div>
+        <input type="hidden" id="e_id" />
+      </form>
+    </section>
+
+    <section class="card" id="viewer" style="display:none">
+      <h2 id="v_title">제목</h2>
+      <div class="small" id="v_meta"></div>
+      <div id="v_content" style="margin-top:12px"></div>
+      <div class="row" style="justify-content:flex-end; margin-top:12px">
+        <button class="btn small" id="v_btnEdit">수정</button>
+        <button class="btn small" id="v_btnDelete">삭제</button>
+        <button class="btn small" id="v_btnClose">닫기</button>
+      </div>
+      <input type="hidden" id="v_id" />
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="row between">
+      <span class="small">© 2025 Node + MySQL Board</span>
+      <span class="small">/api/posts REST API</span>
+    </div>
+  </footer>
+
+  <script>window.API_BASE='';</script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
